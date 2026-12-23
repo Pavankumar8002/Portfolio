@@ -119,12 +119,12 @@ function RoyalBand() {
       <svg viewBox="0 0 1200 36" preserveAspectRatio="none" focusable="false">
         <defs>
           <pattern id="royalPattern" width="60" height="36" patternUnits="userSpaceOnUse">
-            <path d="M30 4 L44 18 L30 32 L16 18 Z" fill="none" stroke="#d4af37" strokeWidth="1.6" />
-            <circle cx="30" cy="18" r="3" fill="#e879f9" />
-            <path d="M0 36 L12 18 L0 0" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
-            <path d="M60 36 L48 18 L60 0" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
-            <circle cx="0" cy="18" r="2" fill="#22d3ee" />
-            <circle cx="60" cy="18" r="2" fill="#22d3ee" />
+            <path d="M30 4 L44 18 L30 32 L16 18 Z" fill="none" stroke="#34d399" strokeWidth="1.6" />
+            <circle cx="30" cy="18" r="3" fill="#a7f3d0" />
+            <path d="M0 36 L12 18 L0 0" fill="none" stroke="#6366f1" strokeWidth="1.6" />
+            <path d="M60 36 L48 18 L60 0" fill="none" stroke="#6366f1" strokeWidth="1.6" />
+            <circle cx="0" cy="18" r="2" fill="#e8c766" />
+            <circle cx="60" cy="18" r="2" fill="#e8c766" />
           </pattern>
         </defs>
         <rect width="1200" height="36" fill="url(#royalPattern)" />
@@ -218,9 +218,9 @@ function Portfolio() {
           icon: "success",
           title: "Message Sent",
           text: "Thank you for reaching out. I will get back to you soon.",
-          background: "#160a2e",
+          background: "#12102e",
           color: "#f5efff",
-          confirmButtonColor: "#7c3aed",
+          confirmButtonColor: "#059669",
         });
         setName("");
         setEmail("");
@@ -236,80 +236,62 @@ function Portfolio() {
 
   return (
     <main className="portfolio">
-      {/* HERO */}
-      <section className="hero" id="home">
-        <div className="container">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-7">
-              <span className="hero-badge">
-                <span className="status-dot" aria-hidden="true" />
-                Open to opportunities · Bengaluru, India
-              </span>
-              <p className="hero-kicker">Full Stack Developer · Bengaluru, India</p>
-              <h1 className="hero-name">
-                Pavan Kumar <span className="hero-name-accent">N</span>
-              </h1>
-              <p className="hero-title">
-                I build production web platforms with{" "}
-                <em className="serif-accent">.NET Core</em> and{" "}
-                <em className="serif-accent serif-accent-cyan">React</em>.
-              </p>
-              <p className="hero-summary">
-                I build scalable, maintainable web applications and event-driven
-                microservices. Most recently, I developed smart-metering (AMI)
-                systems for CESCOM using React.js, .NET Core, Kafka and PostgreSQL.
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-primary-gradient" href="#projects">
-                  View Selected Work
-                </a>
-                <a className="btn btn-glass" href="#contact">
-                  Contact Me
-                </a>
-                <a
-                  className="btn btn-glass"
-                  href="https://github.com/Pavankumar8002"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <i className="fab fa-github" aria-hidden="true" /> GitHub
-                </a>
-              </div>
-              <ul className="hero-stats" aria-label="Highlights">
-                <li>
-                  <strong>2+ years</strong>
-                  <span>Full stack experience</span>
-                </li>
-                <li>
-                  <strong>AMI / DLMS</strong>
-                  <span>Smart metering domain</span>
-                </li>
-                <li>
-                  <strong>Microservices</strong>
-                  <span>Kafka · Docker · Kubernetes</span>
-                </li>
-              </ul>
-            </div>
-            <div className="col-lg-5 text-center">
-              <div className="profile-wrap">
-              <figure className="profile-frame">
-                <img
-                  src="/Pictures/profilepic.jpg"
-                  alt="Portrait of Pavan Kumar N"
-                  className="profile-image img-fluid"
-                />
-                <figcaption>Full Stack Developer · Bengaluru</figcaption>
-              </figure>
-                <ul className="profile-specs" aria-label="Core stack">
-                  <li>.NET Core</li>
-                  <li>React.js</li>
-                  <li>Kafka</li>
-                  <li>PostgreSQL</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+      {/* HERO — cinematic editorial lockup: hairline frame, left rail,
+          monumental portrait, staggered headline stack */}
+      <section className="hero" id="home" aria-label="Introduction">
+        <div className="hero-frame" aria-hidden="true" />
+        <div className="hero-rail" aria-hidden="true">
+          <span className="hero-rail-menu"><span /><span /></span>
+          <span className="hero-rail-glyph">✦</span>
+          <span className="hero-rail-mark">PK</span>
         </div>
+        <div className="hero-energy" aria-hidden="true" />
+        <figure className="hero-portrait" aria-hidden="true">
+          <img src="/Pictures/profilepic.jpg" alt="" />
+          <span className="hero-portrait-tint" />
+        </figure>
+
+        <div className="hero-intro">
+          <p className="hero-micro hero-micro-accent">Pavan Kumar N</p>
+          <p className="hero-intro-text">
+            Full Stack Developer building production systems with .NET Core
+            and React — most recently smart-metering (AMI) platforms for
+            CESCOM. Based in Bengaluru, India.
+          </p>
+          <p className="hero-micro hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            Open to opportunities
+          </p>
+        </div>
+
+        <h1 className="hero-headline">
+          <span className="sr-only">
+            Pavan Kumar N — Full Stack Developer, .NET Core and React, Bengaluru.
+          </span>
+          <span className="hero-line hero-line-1" aria-hidden="true">
+            <small>01B</small>Build.
+          </span>
+          <span className="hero-line hero-line-2" aria-hidden="true">
+            <small>02S</small>Scale.
+          </span>
+          <span className="hero-line hero-line-3" aria-hidden="true">
+            <small>03R</small>Reimagine.
+          </span>
+        </h1>
+
+        <nav className="hero-cta" aria-label="Hero">
+          <a href="#projects">View Work <span aria-hidden="true">↓</span></a>
+          <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Pavankumar8002" target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+        <p className="hero-scroll" aria-hidden="true">
+          Scroll <span>⌄</span>
+        </p>
+        <p className="hero-micro hero-stack" aria-hidden="true">
+          .NET Core · React.js · Kafka · PostgreSQL
+        </p>
       </section>
 
       {/* TECH MARQUEE */}

@@ -1,5 +1,5 @@
 /* =========================================================
-   PAVAN KUMAR N — ROYAL SILK, REFINED (v3)
+   PAVAN KUMAR N — CINEMATIC INDIGO / EMERALD (v4)
    Award-site principles: strong type hierarchy, generous
    whitespace, one focal point per section, clear CTAs,
    case-study storytelling, sticky intuitive navigation.
@@ -10,33 +10,35 @@
    Royal geometric pattern + silk sheen are inspiration only;
    no third-party logos, artwork or trademarks.
 ========================================================= */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&family=Sora:wght@600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&family=Sora:wght@600;700;800&display=swap");
 
 :root {
   /* 60 — ink */
-  --black: #06040a;
-  --ink: #0c0716;
-  --ink-raised: #120a22;
+  --black: #0b0924;
+  --ink: #120e33;
+  --ink-raised: #1a1650;
   /* 30 — royal purple */
-  --royal-deep: #2a1152;
-  --royal: #6d28d9;
-  --violet: #8b5cf6;
-  --surface: rgba(42, 17, 82, 0.34);
-  --surface-soft: rgba(42, 17, 82, 0.2);
+  --royal-deep: #1e1b4b;
+  --royal: #4f46e5;
+  --violet: #818cf8;
+  --surface: rgba(30, 27, 75, 0.42);
+  --surface-soft: rgba(30, 27, 75, 0.26);
   /* 10 — accents */
-  --gold: #c9a227;
-  --gold-bright: #e8c766;
-  --magenta: #d946ef;
-  --cyan: #22d3ee;
-  --emerald: #34d399;
+  --gold: #10b981;
+  --gold-bright: #6ee7b7;
+  --magenta: #818cf8;
+  --cyan: #a7f3d0;
+  --emerald: #10b981;
+  --emerald-bright: #6ee7b7;
+  --royal-gold: #e8c766;
   /* text */
-  --text: #faf7ff;
-  --text-muted: #c9bde0;
-  --text-faint: #9a8ab8;
-  --border: rgba(201, 162, 39, 0.2);
-  --border-soft: rgba(139, 92, 246, 0.22);
+  --text: #eef2ff;
+  --text-muted: #c7d2fe;
+  --text-faint: #a5b4fc;
+  --border: rgba(110, 231, 183, 0.2);
+  --border-soft: rgba(129, 140, 248, 0.26);
   --gradient-accent: linear-gradient(92deg, var(--gold-bright), var(--magenta) 55%, var(--violet));
-  --gradient-btn: linear-gradient(92deg, var(--royal), #a21caf);
+  --gradient-btn: linear-gradient(92deg, #059669, var(--royal));
   --silk: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 8px);
   --shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -47,10 +49,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 104px; }
 
 body {
   background:
-    radial-gradient(900px 560px at 86% -10%, rgba(109, 40, 217, 0.32), transparent 62%),
-    radial-gradient(700px 460px at -14% 22%, rgba(42, 17, 82, 0.55), transparent 60%),
-    radial-gradient(680px 420px at 55% 112%, rgba(201, 162, 39, 0.08), transparent 62%),
-    linear-gradient(180deg, var(--black) 0%, var(--ink) 46%, #070410 100%);
+    radial-gradient(900px 560px at 86% -10%, rgba(79, 70, 229, 0.36), transparent 62%),
+    radial-gradient(700px 460px at -14% 22%, rgba(30, 27, 75, 0.6), transparent 60%),
+    radial-gradient(680px 420px at 55% 112%, rgba(52, 211, 153, 0.1), transparent 62%),
+    linear-gradient(180deg, var(--black) 0%, var(--ink) 46%, #0b0924 100%);
   background-attachment: fixed;
   color: var(--text);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -130,7 +132,7 @@ p { color: var(--text-muted); line-height: 1.85; }
 }
 .btn-glass:hover, .btn-glass:focus {
   color: #fff; border-color: var(--gold-bright);
-  background: rgba(201, 162, 39, 0.08);
+  background: rgba(52, 211, 153, 0.1);
   transform: translateY(-2px);
 }
 
@@ -184,99 +186,156 @@ p { color: var(--text-muted); line-height: 1.85; }
   background: var(--gradient-accent);
 }
 
-/* ---------- Hero: single focal point, CTA above the fold ---------- */
-.hero { padding: clamp(72px, 10vw, 132px) 0 clamp(72px, 9vw, 116px); position: relative; overflow: hidden; }
-.hero::after {
-  content: "";
-  position: absolute; right: -180px; top: -180px;
-  width: 560px; height: 560px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(109, 40, 217, 0.34), transparent 65%);
-  filter: blur(30px); pointer-events: none;
-}
-.hero .container { position: relative; z-index: 1; }
-
-.hero-badge {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.5rem 1.1rem; border-radius: 999px;
-  border: 1px solid rgba(201, 162, 39, 0.45);
-  background: rgba(42, 17, 82, 0.45);
-  color: #f3e2ae; font-size: 0.86rem; font-weight: 600;
-  margin-bottom: 2rem;
-}
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); animation: pulse 2.4s ease-out infinite; }
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
-  70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-}
-
-.hero-kicker {
-  font-size: 0.8rem; font-weight: 700;
-  letter-spacing: 0.34em; text-transform: uppercase;
-  color: var(--gold-bright); margin-bottom: 1rem;
-}
-.hero-name {
-  font-size: clamp(3.1rem, 8.4vw, 6rem);
-  font-weight: 800; line-height: 0.98; letter-spacing: -0.04em;
-  margin-bottom: 1.4rem;
-}
-.hero-name-accent {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-.hero-title {
-  font-family: "Sora", sans-serif;
-  font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700;
-  color: #f1eaff; line-height: 1.35; margin-bottom: 1.4rem; max-width: 34rem;
-}
-.hero-summary { font-size: 1.08rem; max-width: 36rem; margin-bottom: 2.6rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.95rem; margin-bottom: 3.4rem; }
-
-.hero-stats {
-  display: flex; flex-wrap: wrap; gap: clamp(1.6rem, 4vw, 3.4rem);
-  list-style: none; margin: 0; padding: 1.8rem 0 0;
-  border-top: 1px solid rgba(201, 162, 39, 0.24);
-}
-.hero-stats li { display: flex; flex-direction: column; gap: 0.2rem; }
-.hero-stats strong { font-family: "Sora", sans-serif; font-size: 1.22rem; color: #fff; }
-.hero-stats span { font-size: 0.86rem; color: var(--text-faint); }
-
-/* Portrait — straight, gallery-framed, gold keyline */
-.profile-wrap { max-width: 396px; margin: 0 auto; }
-.profile-frame {
-  position: relative; margin: 0;
-  padding: 12px 12px 14px;
-  border-radius: 24px;
+/* ---------- HERO v4: full-screen editorial portrait ----------
+   Fine hairline frame, narrow left rail, monumental cropped
+   portrait of Pavan, staggered headline stack, micro-labels.
+   Inspiration only — no third-party assets or trademarks. */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
   background:
-    var(--silk),
-    linear-gradient(165deg, rgba(109, 40, 217, 0.32), rgba(12, 7, 22, 0.94) 58%, rgba(42, 17, 82, 0.5));
-  border: 1px solid rgba(201, 162, 39, 0.5);
-  box-shadow: var(--shadow), 0 0 72px rgba(109, 40, 217, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    radial-gradient(1100px 700px at 82% 8%, rgba(52, 211, 153, 0.2), transparent 58%),
+    radial-gradient(900px 640px at 12% 96%, rgba(79, 70, 229, 0.42), transparent 62%),
+    linear-gradient(155deg, #171238 0%, #1e1b4b 42%, #120e33 72%, #0b0924 100%);
 }
-.profile-frame:hover { transform: translateY(-5px); box-shadow: var(--shadow), 0 0 88px rgba(109, 40, 217, 0.38); }
-.profile-frame::before, .profile-frame::after {
-  content: ""; position: absolute; width: 52px; height: 52px;
-  border: 2px solid var(--gold-bright); pointer-events: none;
+.hero-frame {
+  position: absolute; inset: 14px; z-index: 6;
+  border: 1px solid rgba(238, 242, 255, 0.34);
+  pointer-events: none;
 }
-.profile-frame::before { top: -10px; left: -10px; border-right: 0; border-bottom: 0; border-top-left-radius: 26px; }
-.profile-frame::after { bottom: -10px; right: -10px; border-left: 0; border-top: 0; border-bottom-right-radius: 26px; }
-.profile-image { display: block; width: 100%; border-radius: 16px; object-fit: cover; }
-.profile-frame figcaption {
-  padding-top: 0.95rem; font-size: 0.82rem; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: #f3e2ae; text-align: center;
+.hero-frame::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(238,242,255,.34), rgba(238,242,255,.34)) left 0 top 0 / 100% 1px no-repeat;
+  opacity: .35;
 }
-.profile-specs {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem;
-  list-style: none; margin: 1.3rem 0 0; padding: 0;
+.hero-rail {
+  position: absolute; left: 14px; top: 14px; bottom: 14px; width: 54px; z-index: 7;
+  border-right: 1px solid rgba(238, 242, 255, 0.3);
+  display: flex; flex-direction: column; align-items: center;
+  padding: 22px 0 26px;
+  color: #eef2ff;
 }
-.profile-specs li {
-  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; color: #efe6ff;
-  padding: 0.42rem 0.9rem; border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-soft);
+.hero-rail-menu { display: grid; gap: 6px; }
+.hero-rail-menu span { display: block; width: 20px; height: 1.5px; background: #eef2ff; }
+.hero-rail-glyph { margin-top: 34vh; font-size: 1.15rem; color: var(--emerald-bright); text-shadow: 0 0 18px rgba(52,211,153,.85); }
+.hero-rail-mark {
+  margin-top: auto;
+  writing-mode: vertical-rl;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: .72rem; font-weight: 800; letter-spacing: .42em;
+}
+.hero-energy {
+  position: absolute; z-index: 1;
+  right: -12vw; top: -18vh; width: 58vw; height: 82vh;
+  background:
+    radial-gradient(closest-side, rgba(110, 231, 183, .9), rgba(16, 185, 129, .48) 52%, transparent 74%);
+  clip-path: polygon(38% 0, 82% 8%, 100% 34%, 86% 62%, 96% 100%, 58% 88%, 34% 100%, 22% 62%, 0 38%, 16% 12%);
+  filter: blur(26px) saturate(1.25);
+  opacity: .58;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+/* Pavan's own picture as the monumental full-screen portrait.
+   Face sits centre-right in the source; object-position keeps it
+   in the upper-middle band, clear of the headline stack below. */
+.hero-portrait {
+  position: absolute; inset: 0; z-index: 2; margin: 0;
+  pointer-events: none;
+}
+.hero-portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 57% 26%;
+  transform: scale(1.06);
+  filter: saturate(1.08) contrast(1.06) brightness(.96);
+}
+.hero-portrait-tint {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(620px 460px at 58% 34%, transparent 42%, rgba(18, 14, 51, .34) 82%),
+    linear-gradient(90deg, rgba(18,14,51,.88) 0%, rgba(30,27,75,.52) 30%, rgba(30,27,75,.08) 56%, rgba(18,14,51,.34) 100%),
+    linear-gradient(0deg, rgba(11,9,36,.94) 0%, rgba(18,14,51,.55) 30%, transparent 58%),
+    linear-gradient(180deg, rgba(18,14,51,.55) 0%, transparent 24%);
+  mix-blend-mode: normal;
+}
+.hero-intro {
+  position: absolute; z-index: 8;
+  left: clamp(92px, 7vw, 128px); top: clamp(96px, 13vh, 132px);
+  width: min(320px, 34vw);
+}
+.hero-micro {
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .38em; text-transform: uppercase;
+  color: rgba(238, 242, 255, .82);
+  margin: 0;
+}
+.hero-micro-accent { color: var(--emerald-bright); margin-bottom: .9rem; }
+.hero-intro-text {
+  color: #fff; font-size: .92rem; font-weight: 600;
+  line-height: 1.62; margin: 0 0 1.1rem;
+  text-shadow: 0 2px 18px rgba(11,9,36,.75);
+}
+.hero-status { display: flex; align-items: center; gap: .6rem; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald-bright); box-shadow: 0 0 0 0 rgba(52,211,153,.55); animation: pulse 2.4s ease-out infinite; flex: none; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); }
+  70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); }
+  100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+}
+.hero-headline {
+  position: absolute; z-index: 5;
+  left: 0; right: 0; bottom: clamp(58px, 8.5vh, 92px);
+  margin: 0; padding: 0 clamp(22px, 4vw, 64px) 0 clamp(88px, 7vw, 124px);
+  font-family: "Archivo", "Inter", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: .84;
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
+.hero-line { display: block; position: relative; width: max-content; max-width: 100%; font-size: clamp(3.4rem, 11.5vw, 11rem); text-shadow: 0 18px 60px rgba(11,9,36,.45); }
+.hero-line small {
+  position: absolute; left: -3.4rem; top: 1.1rem;
+  font-family: "Inter", sans-serif;
+  font-size: .62rem; font-weight: 700; letter-spacing: .3em;
+  color: rgba(238,242,255,.85);
+}
+.hero-line-1 { margin-left: 34%; }
+.hero-line-2 { margin-left: 44%; }
+.hero-line-3 { margin-left: 2%; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.hero-cta {
+  position: absolute; z-index: 8;
+  left: clamp(92px, 7vw, 128px); bottom: 34px;
+  display: flex; gap: 2rem; flex-wrap: wrap;
+}
+.hero-cta a {
+  color: #fff; text-decoration: none;
+  font-size: .68rem; font-weight: 800;
+  letter-spacing: .34em; text-transform: uppercase;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid rgba(110,231,183,.75);
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.hero-cta a:hover, .hero-cta a:focus { color: var(--emerald-bright); border-color: #fff; }
+.hero-scroll {
+  position: absolute; z-index: 8; right: 42px; bottom: 34px; margin: 0;
+  font-size: .64rem; font-weight: 800; letter-spacing: .38em; text-transform: uppercase;
+  color: rgba(238,242,255,.9);
+}
+.hero-scroll span { display: inline-block; margin-left: .5rem; color: var(--emerald-bright); animation: scroll-nudge 2s ease-in-out infinite; }
+@keyframes scroll-nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+.hero-stack {
+  position: absolute; z-index: 8; right: 42px; top: clamp(96px, 13vh, 132px);
+  writing-mode: vertical-rl;
+  color: rgba(238,242,255,.72);
 }
 
 /* ---------- About / Skills ---------- */
@@ -460,14 +519,30 @@ p { color: var(--text-muted); line-height: 1.85; }
 
 /* ---------- Responsive / motion (mobile-first refinements) ---------- */
 @media (max-width: 991px) {
-  .hero { text-align: left; }
-  .profile-wrap { max-width: 340px; margin-top: 0.5rem; }
+  .hero-intro { width: min(300px, 44vw); }
+  .hero-line { font-size: clamp(3.2rem, 13vw, 7.5rem); }
+  .hero-line-1 { margin-left: 22%; }
+  .hero-line-2 { margin-left: 30%; }
+  .hero-line-3 { margin-left: 0; }
+  .hero-portrait img { object-position: 60% 22%; }
   .project-featured .case-study { grid-template-columns: 1fr; }
   .section-heading { margin-bottom: 2.6rem; }
 }
 @media (max-width: 576px) {
-  .hero-actions .btn { width: 100%; text-align: center; }
-  .hero-stats { gap: 1.3rem; }
+  .hero-frame { inset: 8px; }
+  .hero-rail { left: 8px; top: 8px; bottom: 8px; width: 38px; padding-top: 16px; }
+  .hero-rail-glyph { margin-top: 26vh; }
+  .hero-intro { left: 62px; top: 84px; width: min(250px, 62vw); }
+  .hero-intro-text { font-size: .84rem; }
+  .hero-portrait img { object-position: 62% 18%; transform: scale(1.12); }
+  .hero-headline { bottom: 96px; padding-left: 58px; padding-right: 16px; }
+  .hero-line { font-size: clamp(2.65rem, 14.5vw, 4.6rem); line-height: .88; }
+  .hero-line small { display: none; }
+  .hero-line-1 { margin-left: 12%; }
+  .hero-line-2 { margin-left: 18%; }
+  .hero-line-3 { margin-left: 0; }
+  .hero-cta { left: 62px; bottom: 28px; gap: 1.25rem; }
+  .hero-scroll, .hero-stack { display: none; }
   .timeline { padding-left: 1.4rem; }
   .timeline-item::before { left: -1.4rem; width: 14px; height: 14px; }
   .footer-socials { flex-wrap: wrap; }
