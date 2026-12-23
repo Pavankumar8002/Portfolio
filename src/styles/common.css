@@ -1,10 +1,5 @@
 /* =========================================================
-   FONT – BRAND SIGNATURE
-========================================================= */
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap");
-
-/* =========================================================
-   GLOBAL RESET (BOOTSTRAP SAFE)
+   COMMON — header / navigation (futuristic formal theme)
 ========================================================= */
 *,
 *::before,
@@ -12,141 +7,122 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background-color: #0c1a14;
-  color: #e6f3ec;
 }
 
-/* =========================================================
-   HEADER / NAVBAR
-========================================================= */
 header {
   width: 100%;
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: rgba(5, 12, 9, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 8, 22, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.16);
 }
 
-/* Bootstrap navbar override */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), rgba(139, 92, 246, 0.6), transparent);
+  pointer-events: none;
+}
+
 .navbar {
-  padding: 12px 20px;
+  padding: 0.85rem 0;
 }
 
-/* Navbar toggler visibility (dark theme fix) */
-.navbar-toggler {
-  border-color: rgba(120, 207, 160, 0.5);
-}
-
-.navbar-toggler-icon {
-  filter: invert(1);
-}
-
-/* =========================================================
-   BRAND – PAVAN KUMAR
-========================================================= */
-.navbar-brand {
+.navbar .container {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   text-decoration: none;
 }
 
-.first-name,
-.last-name {
-  font-family: "Dancing Script", cursive;
-  line-height: 1;
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #04121f;
+  background: linear-gradient(135deg, #22d3ee, #2dd4bf 50%, #8b5cf6);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.32);
+}
+
+.brand-name {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #e8eefc;
   white-space: nowrap;
 }
 
-/* Pavan */
-.first-name {
-  color: #ffffff;
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 2rem;
+.brand-accent {
+  background: linear-gradient(92deg, #22d3ee, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-/* Kumar */
-.last-name {
-  color: #9aa5a0;
-  font-weight: 400;
-  letter-spacing: 0.5px;
-  font-size: 1.9rem;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
 }
 
-/* Remove hover artifacts */
-.navbar-brand:hover {
-  text-decoration: none;
-}
-
-/* =========================================================
-   NAV LINKS
-========================================================= */
-.navbar-nav .nav-link {
-  color: #e6f3ec;
-  font-size: 1.05rem;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-/* Hover */
-.navbar-nav .nav-link:hover {
-  background: #4caf78;
-  color: #0c1a14;
-}
-
-/* Active */
-.navbar-nav .nav-link.active {
-  background: rgba(76, 175, 120, 0.25);
-  color: #78cfa0;
+.nav-links .nav-link {
+  color: #a7b4d4;
   font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: color 0.3s ease, background 0.3s ease;
 }
 
-/* =========================================================
-   MOBILE NAV FIX
-========================================================= */
-@media (max-width: 991px) {
-  .navbar-nav {
-    margin-top: 12px;
-    background: rgba(8, 19, 14, 0.97);
-    border-radius: 14px;
-    padding: 12px;
-  }
-
-  .navbar-nav .nav-link {
-    margin-bottom: 8px;
-  }
-
-  .first-name {
-    font-size: 1.7rem;
-  }
-
-  .last-name {
-    font-size: 1.6rem;
-  }
+.nav-links .nav-link:hover,
+.nav-links .nav-link:focus {
+  color: #fff;
+  background: rgba(34, 211, 238, 0.12);
 }
 
-/* =========================================================
-   PAGE OFFSET FOR STICKY HEADER
-========================================================= */
-.page-content {
-  padding-top: 90px;
-}
+@media (max-width: 640px) {
+  .navbar .container {
+    justify-content: center;
+  }
 
-@media (max-width: 576px) {
-  .page-content {
-    padding-top: 80px;
+  .nav-links {
+    justify-content: center;
+  }
+
+  .nav-links .nav-link {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.88rem;
   }
 }
