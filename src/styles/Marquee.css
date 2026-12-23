@@ -1,77 +1,41 @@
-/* =========================================================
-   MARQUEE — core technology stack (futuristic formal theme)
-========================================================= */
+/* MARQUEE — tech stack ribbon, royal silk theme */
 .marquee-container {
-  position: relative;
-  overflow: hidden;
-  padding: 1.6rem 0;
-  background: rgba(8, 13, 36, 0.55);
-  border-top: 1px solid rgba(103, 232, 249, 0.14);
-  border-bottom: 1px solid rgba(103, 232, 249, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  position: relative; overflow: hidden;
+  padding: 1.9rem 0;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 7px),
+    linear-gradient(92deg, rgba(76,29,149,0.5), rgba(13,6,24,0.85), rgba(159,18,57,0.32));
+  border-top: 1px solid rgba(212,175,55,0.35);
+  border-bottom: 1px solid rgba(212,175,55,0.35);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-
-.marquee-wrapper {
-  width: 100%;
-  overflow: hidden;
-}
-
+.marquee-wrapper { width: 100%; overflow: hidden; }
 .marquee {
-  display: flex;
-  align-items: center;
-  gap: clamp(2.5rem, 6vw, 5rem);
+  display: flex; align-items: center;
+  gap: clamp(2.6rem, 6vw, 5.2rem);
   width: max-content;
-  padding-right: clamp(2.5rem, 6vw, 5rem);
+  padding-right: clamp(2.6rem, 6vw, 5.2rem);
   animation: marquee-scroll 26s linear infinite;
   will-change: transform;
 }
-
-.marquee-container:hover .marquee {
-  animation-play-state: paused;
-}
-
+.marquee-container:hover .marquee { animation-play-state: paused; }
 .marquee-item {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  padding: 0.85rem 1.2rem; border-radius: 18px;
+  border: 1px solid rgba(212,175,55,0.28);
+  background: rgba(255,255,255,0.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
 }
-
 .marquee-image {
-  height: 52px;
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
-  filter: grayscale(35%) brightness(1.05);
-  opacity: 0.85;
-  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+  height: 50px; width: auto; max-width: 118px; object-fit: contain;
+  filter: saturate(1.15) brightness(1.06);
+  transition: transform 0.35s ease, filter 0.35s ease;
 }
-
-.marquee-image:hover {
-  filter: grayscale(0%);
-  opacity: 1;
-  transform: translateY(-2px) scale(1.05);
-}
-
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (max-width: 768px) {
-  .marquee-image {
-    height: 40px;
-  }
-}
-
+.marquee-image:hover { filter: saturate(1.4) brightness(1.15); transform: translateY(-2px) scale(1.06) rotate(-2deg); }
+@keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 768px) { .marquee-image { height: 38px; } }
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
+  .marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
 }

@@ -1,128 +1,57 @@
-/* =========================================================
-   COMMON — header / navigation (futuristic formal theme)
-========================================================= */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-}
+/* COMMON — floating glass pill nav, royal silk theme */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 0; min-height: 100vh; }
 
 header {
   width: 100%;
   position: sticky;
   top: 0;
   z-index: 1030;
-  background: rgba(5, 8, 22, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(103, 232, 249, 0.16);
+  padding: 0.8rem 0 0.2rem;
+  background: linear-gradient(180deg, rgba(5,3,8,0.88), rgba(5,3,8,0.55) 70%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
-
-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), rgba(139, 92, 246, 0.6), transparent);
-  pointer-events: none;
-}
-
-.navbar {
-  padding: 0.85rem 0;
-}
-
+.navbar { padding: 0; }
 .navbar .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.navbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  text-decoration: none;
-}
-
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  color: #04121f;
-  background: linear-gradient(135deg, #22d3ee, #2dd4bf 50%, #8b5cf6);
-  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.32);
-}
-
-.brand-name {
-  font-family: "Sora", sans-serif;
-  font-weight: 700;
-  font-size: 1.12rem;
-  color: #e8eefc;
-  white-space: nowrap;
-}
-
-.brand-accent {
-  background: linear-gradient(92deg, #22d3ee, #8b5cf6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex-wrap: wrap;
-}
-
-.nav-links .nav-link {
-  color: #a7b4d4;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.5rem 0.95rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1.2rem; flex-wrap: wrap;
+  padding: 0.55rem 0.7rem 0.55rem 1.1rem;
   border-radius: 999px;
-  text-decoration: none;
-  transition: color 0.3s ease, background 0.3s ease;
+  border: 1px solid rgba(212,175,55,0.35);
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 7px),
+    linear-gradient(92deg, rgba(76,29,149,0.55), rgba(13,6,24,0.82) 55%, rgba(159,18,57,0.35));
+  box-shadow: 0 18px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14);
 }
-
-.nav-links .nav-link:hover,
-.nav-links .nav-link:focus {
+.navbar-brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  font-family: "Sora", sans-serif; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.04em;
+  color: #2a1602;
+  background: conic-gradient(from 210deg, #f5c451, #e879f9, #7c3aed, #22d3ee, #f5c451);
+  box-shadow: 0 8px 26px rgba(217,70,239,0.45), inset 0 0 0 2px rgba(255,255,255,0.35);
+}
+.brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.1rem; color: #f7f2ff; white-space: nowrap; }
+.brand-accent {
+  background: linear-gradient(92deg, #f5c451, #e879f9, #22d3ee);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.nav-links { display: flex; align-items: center; gap: 0.3rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav-links .nav-link {
+  color: #d9c9f5; font-weight: 600; font-size: 0.94rem;
+  padding: 0.52rem 1rem; border-radius: 999px; text-decoration: none;
+  transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+.nav-links .nav-link:hover, .nav-links .nav-link:focus {
   color: #fff;
-  background: rgba(34, 211, 238, 0.12);
+  background: linear-gradient(92deg, rgba(124,58,237,0.65), rgba(217,70,239,0.5));
+  transform: translateY(-1px);
 }
-
-@media (max-width: 640px) {
-  .navbar .container {
-    justify-content: center;
-  }
-
-  .nav-links {
-    justify-content: center;
-  }
-
-  .nav-links .nav-link {
-    padding: 0.4rem 0.65rem;
-    font-size: 0.88rem;
-  }
+@media (max-width: 720px) {
+  .navbar .container { justify-content: center; border-radius: 26px; padding: 0.8rem; }
+  .nav-links { justify-content: center; }
+  .nav-links .nav-link { padding: 0.4rem 0.68rem; font-size: 0.87rem; }
 }

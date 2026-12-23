@@ -92,11 +92,76 @@ const socials = [
   { href: "tel:+919739565251", icon: "fas fa-phone", label: "Call Pavan Kumar N" },
 ];
 
+
+/* ---------- Hand-drawn doodle accents (inline SVG, decorative) ---------- */
+function DoodleSquiggle({ className = "" }) {
+  return (
+    <svg className={`doodle doodle-squiggle ${className}`} viewBox="0 0 220 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M4 14 C 30 4, 55 22, 82 12 S 135 4, 162 13 S 205 20, 216 10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DoodleStar({ className = "" }) {
+  return (
+    <svg className={`doodle doodle-star ${className}`} viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+      <path d="M24 4 L28 19 L44 20 L31 29 L35 44 L24 35 L13 44 L17 29 L4 20 L20 19 Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DoodleSparkle({ className = "" }) {
+  return (
+    <svg className={`doodle doodle-sparkle ${className}`} viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+      <path d="M24 3 C26 15, 33 22, 45 24 C33 26, 26 33, 24 45 C22 33, 15 26, 3 24 C15 22, 22 15, 24 3 Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function DoodleArrow({ className = "" }) {
+  return (
+    <svg className={`doodle doodle-arrow ${className}`} viewBox="0 0 90 70" fill="none" aria-hidden="true" focusable="false">
+      <path d="M6 8 C 34 4, 66 14, 74 48" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeDasharray="1 9" />
+      <path d="M60 42 L75 52 L80 34" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function DoodleCircle({ className = "" }) {
+  return (
+    <svg className={`doodle doodle-circle ${className}`} viewBox="0 0 200 90" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <path d="M100 8 C 155 4, 196 20, 194 45 C 192 72, 140 86, 92 84 C 42 82, 5 68, 7 42 C 9 16, 62 5, 118 9" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* Royal geometric pattern band — diamonds & triangles, gold on deep purple */
+function RoyalBand() {
+  return (
+    <div className="royal-band" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <pattern id="royalPattern" width="60" height="36" patternUnits="userSpaceOnUse">
+            <path d="M30 4 L44 18 L30 32 L16 18 Z" fill="none" stroke="#d4af37" strokeWidth="1.6" />
+            <circle cx="30" cy="18" r="3" fill="#e879f9" />
+            <path d="M0 36 L12 18 L0 0" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
+            <path d="M60 36 L48 18 L60 0" fill="none" stroke="#7c3aed" strokeWidth="1.6" />
+            <circle cx="0" cy="18" r="2" fill="#22d3ee" />
+            <circle cx="60" cy="18" r="2" fill="#22d3ee" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="36" fill="url(#royalPattern)" />
+      </svg>
+    </div>
+  );
+}
+
 function SectionHeading({ eyebrow, title }) {
   return (
-    <div className="section-heading">
+    <div className="section-heading reveal">
       <span className="section-eyebrow">{eyebrow}</span>
       <h2 className="section-title">{title}</h2>
+      <DoodleSquiggle className="heading-squiggle" />
     </div>
   );
 }
@@ -126,6 +191,29 @@ function Portfolio() {
     return () => clearTimeout(timer);
   }, []);
 
+  /* Scroll-reveal: fade/slide sections in as they enter the viewport */
+  useEffect(() => {
+    if (pageLoading) return undefined;
+    const elements = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((el) => el.classList.add("revealed"));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pageLoading]);
+
   if (pageLoading) return <Loading />;
 
   const handleSubmit = async (e) => {
@@ -150,9 +238,9 @@ function Portfolio() {
           icon: "success",
           title: "Message Sent",
           text: "Thank you for reaching out. I will get back to you soon.",
-          background: "#0a1128",
-          color: "#e8eefc",
-          confirmButtonColor: "#0e7490",
+          background: "#160a2e",
+          color: "#f5efff",
+          confirmButtonColor: "#7c3aed",
         });
         setName("");
         setEmail("");
@@ -170,6 +258,12 @@ function Portfolio() {
     <main className="portfolio">
       {/* HERO */}
       <section className="hero" id="home">
+        <DoodleStar className="hero-doodle hero-doodle-star" />
+        <DoodleSparkle className="hero-doodle hero-doodle-sparkle" />
+        <DoodleArrow className="hero-doodle hero-doodle-arrow" />
+        <span className="hero-orb hero-orb-violet" aria-hidden="true" />
+        <span className="hero-orb hero-orb-gold" aria-hidden="true" />
+        <span className="hero-orb hero-orb-cyan" aria-hidden="true" />
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-7">
@@ -177,10 +271,21 @@ function Portfolio() {
                 <span className="status-dot" aria-hidden="true" />
                 Open to opportunities · Bengaluru, India
               </span>
+              <p className="hero-kicker">
+                Hello, I&apos;m <span className="doodle-note">nice to meet you</span>
+              </p>
               <h1 className="hero-name">
-                Pavan Kumar <span className="gradient-text">N</span>
+                Pavan Kumar{" "}
+                <span className="hero-name-accent">
+                  N
+                  <DoodleCircle className="name-circle" />
+                </span>
               </h1>
-              <p className="hero-title">Full Stack Developer — .NET Core &amp; React</p>
+              <p className="hero-title">
+                Full Stack Developer —{" "}
+                <em className="serif-accent">.NET Core</em> &amp;{" "}
+                <em className="serif-accent serif-accent-cyan">React</em>
+              </p>
               <p className="hero-summary">
                 I build scalable, maintainable web applications and event-driven
                 microservices. Most recently, I developed smart-metering (AMI)
@@ -218,6 +323,12 @@ function Portfolio() {
               </ul>
             </div>
             <div className="col-lg-5 text-center">
+              <div className="profile-wrap">
+                <DoodleStar className="profile-doodle profile-doodle-star" />
+                <DoodleSparkle className="profile-doodle profile-doodle-sparkle" />
+                <span className="float-chip float-chip-1" aria-hidden="true">.NET Core</span>
+                <span className="float-chip float-chip-2" aria-hidden="true">React.js</span>
+                <span className="float-chip float-chip-3" aria-hidden="true">Kafka</span>
               <figure className="profile-frame">
                 <img
                   src="/Pictures/profilepic.jpg"
@@ -226,6 +337,7 @@ function Portfolio() {
                 />
                 <figcaption>Full Stack Developer · Bengaluru</figcaption>
               </figure>
+              </div>
             </div>
           </div>
         </div>
@@ -233,6 +345,7 @@ function Portfolio() {
 
       {/* TECH MARQUEE */}
       <Marquee images={techImages} />
+      <RoyalBand />
 
       {/* ABOUT */}
       <section className="section" id="about">
@@ -240,7 +353,7 @@ function Portfolio() {
           <SectionHeading eyebrow="Profile" title="About Me" />
           <div className="row justify-content-center">
             <div className="col-lg-9">
-              <div className="glass-card about-card">
+              <div className="glass-card about-card reveal">
                 <p>
                   I am a Full Stack Developer with experience building production
                   web applications using React.js, .NET Core, C#, JavaScript and
@@ -266,9 +379,9 @@ function Portfolio() {
         <div className="container">
           <SectionHeading eyebrow="Expertise" title="Skills &amp; Tools" />
           <div className="row g-4">
-            {skillGroups.map((group) => (
+            {skillGroups.map((group, groupIndex) => (
               <div className="col-md-6 col-lg-3" key={group.title}>
-                <div className="glass-card skill-group h-100">
+                <div className={`glass-card skill-group skill-group-${groupIndex + 1} h-100 reveal`}>
                   <h3>{group.title}</h3>
                   <ul className="skill-list">
                     {group.skills.map((skill) => (
@@ -290,7 +403,7 @@ function Portfolio() {
             <div className="col-lg-9">
               <ol className="timeline">
                 {experience.map((exp) => (
-                  <li className="timeline-item" key={`${exp.title}-${exp.duration}`}>
+                  <li className="timeline-item reveal" key={`${exp.title}-${exp.duration}`}>
                     <div className="glass-card timeline-card">
                       <div className="timeline-head">
                         <div>
@@ -318,9 +431,12 @@ function Portfolio() {
         <div className="container">
           <SectionHeading eyebrow="Selected Work" title="Projects" />
           <div className="row g-4">
-            {projects.map((project) => (
+            {projects.map((project, projectIndex) => (
               <div className="col-md-6 col-lg-4" key={project.title}>
-                <article className="glass-card project-card h-100">
+                <article className={`glass-card project-card project-card-${projectIndex + 1} h-100 reveal`}>
+                  <span className="project-index" aria-hidden="true">
+                    {String(projectIndex + 1).padStart(2, "0")}
+                  </span>
                   <h3>{project.title}</h3>
                   <ul className="tag-list" aria-label={`Technologies used in ${project.title}`}>
                     {project.tags.map((tag) => (
@@ -349,7 +465,9 @@ function Portfolio() {
       </section>
 
       {/* CONTACT / FOOTER */}
+      <RoyalBand />
       <footer className="site-footer" id="contact">
+        <DoodleSparkle className="footer-doodle" />
         <div className="container">
           <SectionHeading eyebrow="Get in Touch" title="Contact" />
           <div className="row g-5 align-items-start">
@@ -381,7 +499,7 @@ function Portfolio() {
             <div className="col-md-6">
               <form
                 onSubmit={handleSubmit}
-                className="glass-card contact-form"
+                className="glass-card contact-form reveal"
                 aria-label="Send a message to Pavan Kumar N"
               >
                 <h3 className="form-title">Send a Message</h3>
