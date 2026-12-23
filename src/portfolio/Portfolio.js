@@ -58,20 +58,39 @@ const experience = [
 const projects = [
   {
     title: "Smart Metering Solution (CESCOM)",
+    category: "Production system · Advanced Metering Infrastructure",
     tags: ["React.js", ".NET Core", "Kafka", "PostgreSQL", "DLMS"],
-    desc: "Advanced Metering Infrastructure for Chamundeshwari Electricity Supply Corporation (CESCOM): web interfaces and backend microservices for real-time smart-meter data collection, monitoring, automated meter reading, accurate billing and energy analytics.",
+    challenge:
+      "A government electricity-distribution programme needed dependable ways to collect, monitor and act on data from smart meters at operational scale.",
+    solution:
+      "Built web interfaces and backend microservices for real-time meter-data collection and monitoring, with Kafka event streaming, PostgreSQL storage and DLMS meter communication.",
+    outcome:
+      "Supported automated meter reading, accurate billing workflows and clearer energy analytics for CESCOM operations.",
     link: null,
+    featured: true,
   },
   {
     title: "WebScraper",
+    category: "Python utility · Web data extraction",
     tags: ["Python", "BeautifulSoup"],
-    desc: "Python web-scraping application that extracts and organises internal and external hyperlinks from a user-provided URL, validates them, and presents the results in a structured format for analysis.",
+    challenge:
+      "Manually auditing the links on a website is slow, repetitive and easy to get wrong.",
+    solution:
+      "Built a Python application that accepts a URL, parses the page with BeautifulSoup, and extracts and validates internal and external hyperlinks.",
+    outcome:
+      "Presents the collected links in a structured format that is ready for review and further analysis.",
     link: "https://github.com/Pavankumar8002/WebScraper",
   },
   {
     title: "VoiceBot",
+    category: "Python application · Voice interaction",
     tags: ["Python", "NLP", "Speech Recognition"],
-    desc: "Python AI voice assistant with natural voice interaction: speech recognition, NLP-based command understanding, text-to-speech responses, real-time information retrieval and OS-level task automation.",
+    challenge:
+      "Everyday computer tasks and information lookups usually depend on typing and navigating multiple screens.",
+    solution:
+      "Built a voice assistant combining speech recognition, NLP-based command understanding, text-to-speech responses and integrated APIs.",
+    outcome:
+      "Enables hands-free information retrieval, calculations and OS-level task automation through natural voice commands.",
     link: "https://github.com/Pavankumar8002/VoiceBot",
   },
 ];
@@ -92,11 +111,37 @@ const socials = [
   { href: "tel:+919739565251", icon: "fas fa-phone", label: "Call Pavan Kumar N" },
 ];
 
-function SectionHeading({ eyebrow, title }) {
+
+/* Royal geometric pattern band — diamonds & triangles, gold on deep purple */
+function RoyalBand() {
   return (
-    <div className="section-heading">
-      <span className="section-eyebrow">{eyebrow}</span>
+    <div className="royal-band" aria-hidden="true">
+      <svg viewBox="0 0 1200 36" preserveAspectRatio="none" focusable="false">
+        <defs>
+          <pattern id="royalPattern" width="60" height="36" patternUnits="userSpaceOnUse">
+            <path d="M30 4 L44 18 L30 32 L16 18 Z" fill="none" stroke="#34d399" strokeWidth="1.6" />
+            <circle cx="30" cy="18" r="3" fill="#a7f3d0" />
+            <path d="M0 36 L12 18 L0 0" fill="none" stroke="#6366f1" strokeWidth="1.6" />
+            <path d="M60 36 L48 18 L60 0" fill="none" stroke="#6366f1" strokeWidth="1.6" />
+            <circle cx="0" cy="18" r="2" fill="#e8c766" />
+            <circle cx="60" cy="18" r="2" fill="#e8c766" />
+          </pattern>
+        </defs>
+        <rect width="1200" height="36" fill="url(#royalPattern)" />
+      </svg>
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, index }) {
+  return (
+    <div className="section-heading reveal">
+      <div className="section-heading-meta">
+        <span className="section-index" aria-hidden="true">{index}</span>
+        <span className="section-eyebrow">{eyebrow}</span>
+      </div>
       <h2 className="section-title">{title}</h2>
+      <span className="section-rule" aria-hidden="true" />
     </div>
   );
 }
@@ -126,6 +171,29 @@ function Portfolio() {
     return () => clearTimeout(timer);
   }, []);
 
+  /* Scroll-reveal: fade/slide sections in as they enter the viewport */
+  useEffect(() => {
+    if (pageLoading) return undefined;
+    const elements = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((el) => el.classList.add("revealed"));
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pageLoading]);
+
   if (pageLoading) return <Loading />;
 
   const handleSubmit = async (e) => {
@@ -150,9 +218,9 @@ function Portfolio() {
           icon: "success",
           title: "Message Sent",
           text: "Thank you for reaching out. I will get back to you soon.",
-          background: "#0a1128",
-          color: "#e8eefc",
-          confirmButtonColor: "#0e7490",
+          background: "#12102e",
+          color: "#f5efff",
+          confirmButtonColor: "#059669",
         });
         setName("");
         setEmail("");
@@ -168,79 +236,75 @@ function Portfolio() {
 
   return (
     <main className="portfolio">
-      {/* HERO */}
-      <section className="hero" id="home">
-        <div className="container">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-7">
-              <span className="hero-badge">
-                <span className="status-dot" aria-hidden="true" />
-                Open to opportunities · Bengaluru, India
-              </span>
-              <h1 className="hero-name">
-                Pavan Kumar <span className="gradient-text">N</span>
-              </h1>
-              <p className="hero-title">Full Stack Developer — .NET Core &amp; React</p>
-              <p className="hero-summary">
-                I build scalable, maintainable web applications and event-driven
-                microservices. Most recently, I developed smart-metering (AMI)
-                systems for CESCOM using React.js, .NET Core, Kafka and PostgreSQL.
-              </p>
-              <div className="hero-actions">
-                <a className="btn btn-primary-gradient" href="#projects">
-                  View Projects
-                </a>
-                <a className="btn btn-glass" href="#contact">
-                  Contact Me
-                </a>
-                <a
-                  className="btn btn-glass"
-                  href="https://github.com/Pavankumar8002"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <i className="fab fa-github" aria-hidden="true" /> GitHub
-                </a>
-              </div>
-              <ul className="hero-stats" aria-label="Highlights">
-                <li>
-                  <strong>2+ years</strong>
-                  <span>Full stack experience</span>
-                </li>
-                <li>
-                  <strong>AMI / DLMS</strong>
-                  <span>Smart metering domain</span>
-                </li>
-                <li>
-                  <strong>Microservices</strong>
-                  <span>Kafka · Docker · Kubernetes</span>
-                </li>
-              </ul>
-            </div>
-            <div className="col-lg-5 text-center">
-              <figure className="profile-frame">
-                <img
-                  src="/Pictures/profilepic.jpg"
-                  alt="Portrait of Pavan Kumar N"
-                  className="profile-image img-fluid"
-                />
-                <figcaption>Full Stack Developer · Bengaluru</figcaption>
-              </figure>
-            </div>
-          </div>
+      {/* HERO — cinematic editorial lockup: hairline frame, left rail,
+          monumental portrait, staggered headline stack */}
+      <section className="hero" id="home" aria-label="Introduction">
+        <div className="hero-frame" aria-hidden="true" />
+        <div className="hero-rail" aria-hidden="true">
+          <span className="hero-rail-menu"><span /><span /></span>
+          <span className="hero-rail-glyph">✦</span>
+          <span className="hero-rail-mark">PK</span>
         </div>
+        <div className="hero-energy" aria-hidden="true" />
+        <figure className="hero-portrait" aria-hidden="true">
+          <img src="/Pictures/profilepic.jpg" alt="" />
+          <span className="hero-portrait-tint" />
+        </figure>
+
+        <div className="hero-intro">
+          <p className="hero-micro hero-micro-accent">Pavan Kumar N</p>
+          <p className="hero-intro-text">
+            Full Stack Developer building production systems with .NET Core
+            and React — most recently smart-metering (AMI) platforms for
+            CESCOM. Based in Bengaluru, India.
+          </p>
+          <p className="hero-micro hero-status">
+            <span className="status-dot" aria-hidden="true" />
+            Open to opportunities
+          </p>
+        </div>
+
+        <h1 className="hero-headline">
+          <span className="sr-only">
+            Pavan Kumar N — Full Stack Developer, .NET Core and React, Bengaluru.
+          </span>
+          <span className="hero-line hero-line-1" aria-hidden="true">
+            <small>01B</small>Build.
+          </span>
+          <span className="hero-line hero-line-2" aria-hidden="true">
+            <small>02S</small>Scale.
+          </span>
+          <span className="hero-line hero-line-3" aria-hidden="true">
+            <small>03R</small>Reimagine.
+          </span>
+        </h1>
+
+        <nav className="hero-cta" aria-label="Hero">
+          <a href="#projects">View Work <span aria-hidden="true">↓</span></a>
+          <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Pavankumar8002" target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+        <p className="hero-scroll" aria-hidden="true">
+          Scroll <span>⌄</span>
+        </p>
+        <p className="hero-micro hero-stack" aria-hidden="true">
+          .NET Core · React.js · Kafka · PostgreSQL
+        </p>
       </section>
 
       {/* TECH MARQUEE */}
       <Marquee images={techImages} />
+      <RoyalBand />
 
       {/* ABOUT */}
       <section className="section" id="about">
         <div className="container">
-          <SectionHeading eyebrow="Profile" title="About Me" />
+          <SectionHeading index="01" eyebrow="Profile" title="About" />
           <div className="row justify-content-center">
             <div className="col-lg-9">
-              <div className="glass-card about-card">
+              <div className="glass-card about-card reveal">
                 <p>
                   I am a Full Stack Developer with experience building production
                   web applications using React.js, .NET Core, C#, JavaScript and
@@ -264,11 +328,11 @@ function Portfolio() {
       {/* SKILLS */}
       <section className="section" id="skills">
         <div className="container">
-          <SectionHeading eyebrow="Expertise" title="Skills &amp; Tools" />
+          <SectionHeading index="02" eyebrow="Expertise" title="Skills &amp; Tools" />
           <div className="row g-4">
-            {skillGroups.map((group) => (
+            {skillGroups.map((group, groupIndex) => (
               <div className="col-md-6 col-lg-3" key={group.title}>
-                <div className="glass-card skill-group h-100">
+                <div className={`glass-card skill-group skill-group-${groupIndex + 1} h-100 reveal`}>
                   <h3>{group.title}</h3>
                   <ul className="skill-list">
                     {group.skills.map((skill) => (
@@ -285,12 +349,12 @@ function Portfolio() {
       {/* EXPERIENCE */}
       <section className="section" id="experience">
         <div className="container">
-          <SectionHeading eyebrow="Career" title="Experience" />
+          <SectionHeading index="03" eyebrow="Career" title="Experience" />
           <div className="row justify-content-center">
             <div className="col-lg-9">
               <ol className="timeline">
                 {experience.map((exp) => (
-                  <li className="timeline-item" key={`${exp.title}-${exp.duration}`}>
+                  <li className="timeline-item reveal" key={`${exp.title}-${exp.duration}`}>
                     <div className="glass-card timeline-card">
                       <div className="timeline-head">
                         <div>
@@ -313,34 +377,67 @@ function Portfolio() {
         </div>
       </section>
 
-      {/* PROJECTS */}
-      <section className="section" id="projects">
+      {/* PROJECTS — case studies */}
+      <section className="section section-projects" id="projects">
         <div className="container">
-          <SectionHeading eyebrow="Selected Work" title="Projects" />
+          <SectionHeading index="04" eyebrow="Selected Work" title="Case Studies" />
           <div className="row g-4">
-            {projects.map((project) => (
-              <div className="col-md-6 col-lg-4" key={project.title}>
-                <article className="glass-card project-card h-100">
-                  <h3>{project.title}</h3>
-                  <ul className="tag-list" aria-label={`Technologies used in ${project.title}`}>
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <p>{project.desc}</p>
-                  {project.link ? (
-                    <a
-                      className="project-link"
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
+            {projects.map((project, projectIndex) => (
+              <div
+                className={project.featured ? "col-12" : "col-md-6"}
+                key={project.title}
+              >
+                <article
+                  className={`glass-card project-card project-card-${projectIndex + 1}${
+                    project.featured ? " project-featured" : ""
+                  } h-100 reveal`}
+                >
+                  <div className="project-visual" aria-hidden="true">
+                    <span className="project-index">
+                      {String(projectIndex + 1).padStart(2, "0")}
+                    </span>
+                    <span className="project-visual-pattern" />
+                    <span className="project-visual-label">{project.category}</span>
+                  </div>
+                  <div className="project-body">
+                    <p className="project-category">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <ul
+                      className="tag-list"
+                      aria-label={`Technologies used in ${project.title}`}
                     >
-                      View on GitHub <span aria-hidden="true">→</span>
-                    </a>
-                  ) : (
-                    <span className="project-note">Production system · CESCOM</span>
-                  )}
+                      {project.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                    <dl className="case-study">
+                      <div>
+                        <dt>Challenge</dt>
+                        <dd>{project.challenge}</dd>
+                      </div>
+                      <div>
+                        <dt>Solution</dt>
+                        <dd>{project.solution}</dd>
+                      </div>
+                      <div>
+                        <dt>Outcome</dt>
+                        <dd>{project.outcome}</dd>
+                      </div>
+                    </dl>
+                    {project.link ? (
+                      <a
+                        className="project-link"
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
+                      >
+                        View on GitHub <span aria-hidden="true">→</span>
+                      </a>
+                    ) : (
+                      <span className="project-note">Production system · CESCOM</span>
+                    )}
+                  </div>
                 </article>
               </div>
             ))}
@@ -349,9 +446,10 @@ function Portfolio() {
       </section>
 
       {/* CONTACT / FOOTER */}
+      <RoyalBand />
       <footer className="site-footer" id="contact">
         <div className="container">
-          <SectionHeading eyebrow="Get in Touch" title="Contact" />
+          <SectionHeading index="05" eyebrow="Get in Touch" title="Contact" />
           <div className="row g-5 align-items-start">
             <div className="col-md-6">
               <h3 className="footer-title">Let&apos;s build something reliable.</h3>
@@ -381,7 +479,7 @@ function Portfolio() {
             <div className="col-md-6">
               <form
                 onSubmit={handleSubmit}
-                className="glass-card contact-form"
+                className="glass-card contact-form reveal"
                 aria-label="Send a message to Pavan Kumar N"
               >
                 <h3 className="form-title">Send a Message</h3>
