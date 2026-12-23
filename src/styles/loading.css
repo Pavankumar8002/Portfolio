@@ -1,12 +1,12 @@
-/* LOADING — royal silk splash */
+/* LOADING — royal silk refined splash (v3) */
 .loading-container {
   position: fixed; inset: 0; z-index: 9999;
   display: flex; align-items: center; justify-content: center;
   background:
     repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 7px),
-    radial-gradient(720px 440px at 50% 36%, rgba(124,58,237,0.45), transparent 65%),
-    radial-gradient(620px 400px at 50% 74%, rgba(212,175,55,0.2), transparent 65%),
-    #050308;
+    radial-gradient(720px 440px at 50% 36%, rgba(109,40,217,0.36), transparent 65%),
+    radial-gradient(620px 400px at 50% 74%, rgba(201,162,39,0.14), transparent 65%),
+    #06040a;
   color: #f7f2ff;
 }
 .loading-inner { text-align: center; padding: 1rem; animation: loading-rise 0.7s ease both; }
@@ -14,8 +14,8 @@
   display: inline-flex; align-items: center; justify-content: center;
   width: 68px; height: 68px; border-radius: 50%;
   font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.3rem; color: #2a1602;
-  background: conic-gradient(from 210deg, #f5c451, #e879f9, #7c3aed, #22d3ee, #f5c451);
-  box-shadow: 0 16px 44px rgba(217,70,239,0.5), inset 0 0 0 2px rgba(255,255,255,0.35);
+  background: linear-gradient(145deg, #e8c766, #c9a227 58%, #8a6d14);
+  box-shadow: 0 16px 40px rgba(201,162,39,0.3), inset 0 0 0 2px rgba(255,255,255,0.28);
   margin-bottom: 1.25rem;
 }
 .loading-text {
@@ -25,15 +25,15 @@
 }
 .loading-subtitle {
   font-size: 0.85rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
-  color: #f5c451; margin: 0 0 1.7rem;
+  color: #e8c766; margin: 0 0 1.7rem;
 }
 .loading-bar {
   display: block; width: 190px; height: 4px; margin: 0 auto;
-  border-radius: 999px; background: rgba(212,175,55,0.2); overflow: hidden;
+  border-radius: 999px; background: rgba(201,162,39,0.2); overflow: hidden;
 }
 .loading-bar-fill {
   display: block; height: 100%; width: 45%; border-radius: 999px;
-  background: linear-gradient(90deg, #f5c451, #e879f9, #7c3aed);
+  background: linear-gradient(90deg, #e8c766, #d946ef, #6d28d9);
   animation: loading-slide 1.1s ease-in-out infinite alternate;
 }
 @keyframes loading-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

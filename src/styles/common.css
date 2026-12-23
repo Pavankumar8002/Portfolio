@@ -1,4 +1,4 @@
-/* COMMON — floating glass pill nav, royal silk theme */
+/* COMMON — sticky glass pill nav, royal silk refined (v3) */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; padding: 0; min-height: 100vh; }
 
@@ -18,10 +18,10 @@ header {
   gap: 1.2rem; flex-wrap: wrap;
   padding: 0.55rem 0.7rem 0.55rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgba(212,175,55,0.35);
+  border: 1px solid rgba(201,162,39,0.32);
   background:
     repeating-linear-gradient(115deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 7px),
-    linear-gradient(92deg, rgba(76,29,149,0.55), rgba(13,6,24,0.82) 55%, rgba(159,18,57,0.35));
+    linear-gradient(92deg, rgba(42,17,82,0.72), rgba(12,7,22,0.88) 58%, rgba(42,17,82,0.55));
   box-shadow: 0 18px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.14);
 }
 .navbar-brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
@@ -30,12 +30,12 @@ header {
   width: 42px; height: 42px; border-radius: 50%;
   font-family: "Sora", sans-serif; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.04em;
   color: #2a1602;
-  background: conic-gradient(from 210deg, #f5c451, #e879f9, #7c3aed, #22d3ee, #f5c451);
-  box-shadow: 0 8px 26px rgba(217,70,239,0.45), inset 0 0 0 2px rgba(255,255,255,0.35);
+  background: linear-gradient(145deg, #e8c766, #c9a227 58%, #8a6d14);
+  box-shadow: 0 8px 24px rgba(201,162,39,0.32), inset 0 0 0 2px rgba(255,255,255,0.28);
 }
 .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.1rem; color: #f7f2ff; white-space: nowrap; }
 .brand-accent {
-  background: linear-gradient(92deg, #f5c451, #e879f9, #22d3ee);
+  background: linear-gradient(92deg, #e8c766, #d946ef);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
 }
@@ -47,7 +47,7 @@ header {
 }
 .nav-links .nav-link:hover, .nav-links .nav-link:focus {
   color: #fff;
-  background: linear-gradient(92deg, rgba(124,58,237,0.65), rgba(217,70,239,0.5));
+  background: rgba(109,40,217,0.55);
   transform: translateY(-1px);
 }
 @media (max-width: 720px) {
