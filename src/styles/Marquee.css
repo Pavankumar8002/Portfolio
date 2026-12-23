@@ -1,80 +1,38 @@
 /* =========================================================
-   MARQUEE — BLACK PANTHER SUIT BAND
-   Uses the variables from style.css (--suit, --steel, --ease...).
-   Load style.css first, or paste this at the end of it.
+   MARQUEE — core technology stack (futuristic formal theme)
 ========================================================= */
-
-/* Container: matte black band with the suit weave and steel hairlines */
 .marquee-container {
   position: relative;
   overflow: hidden;
-  height: 130px;
-  margin: 60px auto;
-  background:
-    linear-gradient(180deg, rgba(8, 8, 10, .93), rgba(3, 3, 4, .97)),
-    var(--suit, none);
-  background-size: auto, 26px 45px;
-  border-top: 1px solid var(--border-soft, rgba(138, 144, 156, .16));
-  border-bottom: 1px solid var(--border-soft, rgba(138, 144, 156, .16));
-  box-shadow:
-    inset 0 18px 30px -18px rgba(0, 0, 0, .9),
-    inset 0 -18px 30px -18px rgba(0, 0, 0, .9);
-
-  /* Logos fade out softly at both ends */
+  padding: 1.6rem 0;
+  background: rgba(8, 13, 36, 0.55);
+  border-top: 1px solid rgba(103, 232, 249, 0.14);
+  border-bottom: 1px solid rgba(103, 232, 249, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .marquee-wrapper {
   width: 100%;
-  height: 100%;
-  padding: 0;
-  margin: 0;
+  overflow: hidden;
 }
 
-/* Fabric sheen sweeping across the band (replaces the grain overlay) */
-.marquee-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(150, 140, 210, .05) 38%,
-    rgba(200, 205, 220, .06) 46%,
-    transparent 62%
-  );
-}
-
-/* =========================================================
-   MARQUEE STRIP
-========================================================= */
 .marquee {
   display: flex;
   align-items: center;
-  gap: 4vw;
-
-  height: 100%;
-  padding: 18px 0;
-  box-sizing: border-box;
-
-  position: relative;
-  z-index: 2;
-
-  animation: scroll 22s linear infinite;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  width: max-content;
+  padding-right: clamp(2.5rem, 6vw, 5rem);
+  animation: marquee-scroll 26s linear infinite;
   will-change: transform;
 }
 
-/* Pause while the visitor looks at a logo */
 .marquee-container:hover .marquee {
   animation-play-state: paused;
 }
 
-/* =========================================================
-   MARQUEE ITEMS
-========================================================= */
 .marquee-item {
   flex-shrink: 0;
   display: flex;
@@ -82,86 +40,38 @@
   justify-content: center;
 }
 
-/* =========================================================
-   MARQUEE IMAGES
-   Resting: muted steel-grey. Hover: full colour.
-========================================================= */
 .marquee-image {
-  width: 6vw;
-  max-width: 110px;
-  min-width: 60px;
-  height: auto;
+  height: 52px;
+  width: auto;
+  max-width: 120px;
   object-fit: contain;
-
-  filter: grayscale(100%) brightness(78%) contrast(1.1);
-  opacity: .7;
-
-  transform-origin: center center;
-  transition:
-    transform .45s var(--ease, ease),
-    filter .45s var(--ease, ease),
-    opacity .45s var(--ease, ease);
+  filter: grayscale(35%) brightness(1.05);
+  opacity: 0.85;
+  transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
 }
 
 .marquee-image:hover {
-  filter: grayscale(0%) brightness(100%);
+  filter: grayscale(0%);
   opacity: 1;
-  transform: translateY(-2px) scale(1.04);
+  transform: translateY(-2px) scale(1.05);
 }
 
-/* =========================================================
-   SCROLL ANIMATION
-========================================================= */
-@keyframes scroll {
-  from { transform: translateX(100%); }
-  to   { transform: translateX(-100%); }
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .marquee-image {
+    height: 40px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     animation: none;
-  }
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-@media (max-width: 1024px) {
-  .marquee {
-    gap: 5vw;
-    padding: 16px 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .marquee-container {
-    height: 110px;
-    margin: 40px auto;
-  }
-
-  .marquee {
-    gap: 6vw;
-    padding: 16px 0;
-  }
-
-  .marquee-image {
-    width: 14vw;
-    max-width: 90px;
-  }
-}
-
-@media (max-width: 480px) {
-  .marquee-container {
-    height: 100px;
-  }
-
-  .marquee {
-    gap: 8vw;
-    padding: 14px 0;
-  }
-
-  .marquee-image {
-    width: 22vw;
-    max-width: 80px;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
   }
 }

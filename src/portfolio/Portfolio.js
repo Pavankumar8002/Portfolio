@@ -5,25 +5,105 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const images = [
-  "/Pictures/java.png",
-  "/Pictures/react.png",
-  "/Pictures/Net.svg",
-  "/Pictures/pgsql.png",
-  "/Pictures/js.png",
-  "/Pictures/css.png",
-  "/Pictures/html.png",
-  "/Pictures/c.png",
-  "/Pictures/cpp.png",
-  "/Pictures/oracle.png",
-  "/Pictures/mysql.png",
-  "/Pictures/gitlab.svg",
+const techImages = [
+  { src: "/Pictures/react.png", alt: "React.js" },
+  { src: "/Pictures/Net.svg", alt: ".NET" },
+  { src: "/Pictures/js.png", alt: "JavaScript" },
+  { src: "/Pictures/pgsql.png", alt: "PostgreSQL" },
+  { src: "/Pictures/html.png", alt: "HTML5" },
+  { src: "/Pictures/css.png", alt: "CSS3" },
+  { src: "/Pictures/gitlab.svg", alt: "Git" },
 ];
+
+const skillGroups = [
+  {
+    title: "Backend",
+    skills: ["C#", ".NET Core", "ASP.NET MVC", "ASP.NET Core", "REST APIs", "Microservices", "Kafka"],
+  },
+  {
+    title: "Frontend",
+    skills: ["React.js", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
+  },
+  {
+    title: "Data & DevOps",
+    skills: ["PostgreSQL", "SQL", "Docker", "Kubernetes", "CI/CD", "Git"],
+  },
+  {
+    title: "Also",
+    skills: ["Python", "DLMS / AMI", "Smart Metering", "Event-Driven Systems"],
+  },
+];
+
+const experience = [
+  {
+    title: "Associate Software Engineer",
+    company: "Idea Infinity IT Solutions",
+    duration: "Jul 2024 – Oct 2026",
+    points: [
+      "Developed a Smart Metering / Advanced Metering Infrastructure (AMI) solution for CESCOM, covering real-time meter data collection, monitoring and billing workflows.",
+      "Built React.js interfaces and .NET Core microservices with Kafka-based event streaming and PostgreSQL storage.",
+      "Worked with DLMS meter communication and hardware-integrated systems in a production environment.",
+    ],
+  },
+  {
+    title: "Full Stack Intern",
+    company: "ProGlobal Software Pvt Ltd",
+    duration: "Aug 2023 – Dec 2023",
+    points: [
+      "Developed full stack web applications using .NET, React.js and PostgreSQL.",
+    ],
+  },
+];
+
+const projects = [
+  {
+    title: "Smart Metering Solution (CESCOM)",
+    tags: ["React.js", ".NET Core", "Kafka", "PostgreSQL", "DLMS"],
+    desc: "Advanced Metering Infrastructure for Chamundeshwari Electricity Supply Corporation (CESCOM): web interfaces and backend microservices for real-time smart-meter data collection, monitoring, automated meter reading, accurate billing and energy analytics.",
+    link: null,
+  },
+  {
+    title: "WebScraper",
+    tags: ["Python", "BeautifulSoup"],
+    desc: "Python web-scraping application that extracts and organises internal and external hyperlinks from a user-provided URL, validates them, and presents the results in a structured format for analysis.",
+    link: "https://github.com/Pavankumar8002/WebScraper",
+  },
+  {
+    title: "VoiceBot",
+    tags: ["Python", "NLP", "Speech Recognition"],
+    desc: "Python AI voice assistant with natural voice interaction: speech recognition, NLP-based command understanding, text-to-speech responses, real-time information retrieval and OS-level task automation.",
+    link: "https://github.com/Pavankumar8002/VoiceBot",
+  },
+];
+
+const socials = [
+  { href: "mailto:pavankumarpk8002@gmail.com", icon: "fas fa-envelope", label: "Email Pavan Kumar N" },
+  {
+    href: "https://www.linkedin.com/in/pavan-kumar-n-086677235?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+    icon: "fab fa-linkedin",
+    label: "Pavan Kumar N on LinkedIn",
+  },
+  { href: "https://github.com/Pavankumar8002", icon: "fab fa-github", label: "Pavan Kumar N on GitHub" },
+  {
+    href: "https://www.instagram.com/pavan._.nagaraj_22?igsh=MXQwd3RobnRxN21pMg%3D%3D&utm_source=qr",
+    icon: "fab fa-instagram",
+    label: "Pavan Kumar N on Instagram",
+  },
+  { href: "tel:+919739565251", icon: "fas fa-phone", label: "Call Pavan Kumar N" },
+];
+
+function SectionHeading({ eyebrow, title }) {
+  return (
+    <div className="section-heading">
+      <span className="section-eyebrow">{eyebrow}</span>
+      <h2 className="section-title">{title}</h2>
+    </div>
+  );
+}
 
 function Portfolio() {
   const [pageLoading, setPageLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -32,7 +112,6 @@ function Portfolio() {
 
   useEffect(() => {
     let specialDays = {};
-  
     try {
       specialDays = process.env.REACT_APP_SPECIAL_DAYS_JSON
         ? JSON.parse(process.env.REACT_APP_SPECIAL_DAYS_JSON)
@@ -40,32 +119,22 @@ function Portfolio() {
     } catch (e) {
       console.error("Invalid SPECIAL_DAYS JSON", e);
     }
-  
     const today = new Date().toISOString().split("T")[0];
     const isSpecialDay = Object.values(specialDays).includes(today);
-  
-    const delay = isSpecialDay ? 3500 : 1200;
-  
-    const timer = setTimeout(() => {
-      setPageLoading(false);
-    }, delay);
-  
+    const delay = isSpecialDay ? 3500 : 900;
+    const timer = setTimeout(() => setPageLoading(false), delay);
     return () => clearTimeout(timer);
   }, []);
-  
 
   if (pageLoading) return <Loading />;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     if (!name || !email || !message) {
       Swal.fire("All fields are required");
       return;
     }
-
     setIsSubmitting(true);
-
     try {
       const res = await axios.post(
         `${API_BASE_URL}/PortfolioEnquery/PostPortfolioEnquiry`,
@@ -75,18 +144,16 @@ function Portfolio() {
           message: message.substring(0, 1000),
         }
       );
-
       setIsSubmitting(false);
-
       if (res.data?.status === 1) {
         await Swal.fire({
           icon: "success",
-          title: "Message Sent 🐍",
-          background: "#0b1c14",
-          color: "#e6f3ec",
-          confirmButtonColor: "#198754",
+          title: "Message Sent",
+          text: "Thank you for reaching out. I will get back to you soon.",
+          background: "#0a1128",
+          color: "#e8eefc",
+          confirmButtonColor: "#0e7490",
         });
-
         setName("");
         setEmail("");
         setMessage("");
@@ -100,326 +167,295 @@ function Portfolio() {
   };
 
   return (
-    <>
-
-      {/* ABOUT */}
-    <section className="py-5 about-me">
-      <div className="container">
-        <div className="row align-items-center g-4">
-          
-          {/* PROFILE IMAGE */}
-          {/* <div className="col-md-5 text-center">
-            <img
-              src="/Pictures/profilepic.jpg"
-              alt="Profile"
-              className="about-image img-fluid shadow"
-            />
-          </div> */}
-          <div className="col-md-5 text-center">
-  <figure className="about-frame">
-    <img
-      src="/Pictures/profilepic.jpg"
-      alt="Profile"
-      className="about-image img-fluid"
-    />
-  </figure>
-</div>
-
-          {/* ABOUT TEXT */}
-          <div className="col-md-7">
-            <h2 className="section-title">About Me</h2>
-            <p
-              style={{
-                color: "#dce4e1", 
-                fontFamily: "'Ayuthaya', serif", 
-                lineHeight: "1.8",
-              }}
-            >
-I am a Full Stack Developer specializing in building scalable, clean, and maintainable web applications using React, .NET Core, Python, Java, JavaScript, and PHP. I have strong experience designing microservices-based architectures and working with Kafka for event-driven systems, along with hands-on expertise in Linux environments and a passion for crafting efficient, robust solutions for modern web development.
-            </p>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-      {/* MARQUEE */}
-      {/* <section className="py-3 bg-light"> */}
-        <Marquee images={images} />
-      {/* </section> */}
-      <div className="border rounded text-center py-3 fw-semibold skill-card">
-      {/* SKILLS */}
-      <section className="py-5">
+    <main className="portfolio">
+      {/* HERO */}
+      <section className="hero" id="home">
         <div className="container">
-          <h2 className="text-center mb-4">Skills & Tools</h2>
-          <div className="row g-3">
-            {[
-              "React.js",
-              "JavaScript",
-              ".NET (C#)",
-              "PostgreSQL",
-              "Kafka",
-              "K8's",
-              "Amazon RDS",
-              "HTML & CSS",
-              "Git & GitHub",
-              "Java",
-              "Python",
-            ].map((skill, i) => (
-              <div className="col-6 col-md-4 col-lg-3" key={i}>
-                <div className="border rounded text-center py-3 fw-semibold">
-                  {skill}
-                </div>
-              </div>
-               ))}
-                  </div>
-                </div>
-              </section>
-        </div>
-        {/* EXPERIENCE CAROUSEL */}
-<section className="py-5 slytherin-carousel">
-  <div className="container">
-    <h2 className="text-center mb-4 section-title">Experience</h2>
-
-    <div
-      id="experienceCarousel"
-      className="carousel slide"
-      data-bs-ride="carousel"
-    >
-      <div className="carousel-inner">
-
-        {[
-          {
-            title: "Associate Software Engineer",
-            company: "Idea Infinity IT Solution Pvt Ltd",
-            duration: "Jul 2024 - Sep 2026",
-            desc: "Building responsive React applications with modern UI/UX with .Net Core focused on Microservices.",
-          },
-          {
-            title: "Full Stack Intern",
-            company: "ProGlobal Software Pvt Ltd",
-            duration: "Aug 2023 - Dec 2023",
-            desc: "Developed full stack web apps using .NET, React, and PostgreSQL.",
-          },
-        ].map((exp, i) => (
-          <div
-            key={i}
-            className={`carousel-item ${i === 0 ? "active" : ""}`}
-          >
-            <div className="d-flex flex-column justify-content-center align-items-center py-4">
-              <h5 style={{ color: "#9af0c9" }}>{exp.title}</h5>
-              <h6 style={{   color: "#8b4513", 
-  fontFamily: "'Ayuthaya', serif" }}>{exp.company}</h6>
-              <p className="text-light">{exp.duration}</p>
-              <p
-                className="text-center"
-                style={{ maxWidth: "600px", color: "#dce4e1" }}
-              >
-                {exp.desc}
+          <div className="row align-items-center g-5">
+            <div className="col-lg-7">
+              <span className="hero-badge">
+                <span className="status-dot" aria-hidden="true" />
+                Open to opportunities · Bengaluru, India
+              </span>
+              <h1 className="hero-name">
+                Pavan Kumar <span className="gradient-text">N</span>
+              </h1>
+              <p className="hero-title">Full Stack Developer — .NET Core &amp; React</p>
+              <p className="hero-summary">
+                I build scalable, maintainable web applications and event-driven
+                microservices. Most recently, I developed smart-metering (AMI)
+                systems for CESCOM using React.js, .NET Core, Kafka and PostgreSQL.
               </p>
+              <div className="hero-actions">
+                <a className="btn btn-primary-gradient" href="#projects">
+                  View Projects
+                </a>
+                <a className="btn btn-glass" href="#contact">
+                  Contact Me
+                </a>
+                <a
+                  className="btn btn-glass"
+                  href="https://github.com/Pavankumar8002"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <i className="fab fa-github" aria-hidden="true" /> GitHub
+                </a>
+              </div>
+              <ul className="hero-stats" aria-label="Highlights">
+                <li>
+                  <strong>2+ years</strong>
+                  <span>Full stack experience</span>
+                </li>
+                <li>
+                  <strong>AMI / DLMS</strong>
+                  <span>Smart metering domain</span>
+                </li>
+                <li>
+                  <strong>Microservices</strong>
+                  <span>Kafka · Docker · Kubernetes</span>
+                </li>
+              </ul>
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Carousel controls */}
-      <button
-        className="carousel-control-prev"
-        type="button"
-        data-bs-target="#experienceCarousel"
-        data-bs-slide="prev"
-      >
-        <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span className="visually-hidden">Previous</span>
-      </button>
-      <button
-        className="carousel-control-next"
-        type="button"
-        data-bs-target="#experienceCarousel"
-        data-bs-slide="next"
-      >
-        <span className="carousel-control-next-icon" aria-hidden="true"></span>
-        <span className="visually-hidden">Next</span>
-      </button>
-    </div>
-  </div>
-</section>
-
-     {/* PROJECTS */}
-      <section className="py-5">
-        <div className="slytherin-projects">
-          <div className="container">
-            <h2 className="text-center mb-4 section-title">Projects</h2>
-
-            <div className="row g-4">
-              {[
-                {
-                  title: "Smart Metering Solution (CESCOM)",
-                  desc: "Worked on the development and implementation of a Smart Metering Solution for Chamundeshwari Electricity Supply Corporation (CESCOM), part of a government initiative to modernize electricity distribution through Advanced Metering Infrastructure (AMI). The project involved creating web interfaces and backend components for real-time data collection, monitoring, and management of smart electricity meters, enabling automated meter reading, accurate billing, and improved energy analytics.",
-                  // link: ""
-                },
-
-                {
-                  title: "WebScraper",
-                  desc: "Developed a Python-based web scraping application designed to extract and organize hyperlinks from websites using a user-provided URL. The application leverages the BeautifulSoup (BS4) library to parse HTML content efficiently and identify internal and external links present on the webpage. It is capable of handling dynamic page structures, validating URLs, and presenting the scraped data in a structured format for further analysis or storage. This project demonstrates practical experience in web data extraction, HTML parsing, and automated data collection using Python.",
-                  link: "https://github.com/Pavankumar8002/WebScraper",
-                },
-                {
-                  title: "VoiceBot",
-                  desc: "Developed a Python-based AI Voice Assistant that enables natural, voice-driven interaction using NLP for command understanding and Google Text-to-Speech for audio responses. The system supports speech recognition, emotion-aware responses, real-time information retrieval, jokes and facts generation, mathematical operations, and OS-level task automation through integrated APIs and libraries.",
-                  link: "https://github.com/Pavankumar8002/VoiceBot",
-                },
-              ].map((p, i) => (
-                <div className="col-md-6" key={i}>
-                  <div className="card h-100 shadow-sm">
-                    <div className="card-body">
-                      <h5 className="card-title">{p.title}</h5>
-                      <p className="card-text text-muted">{p.desc}</p>
-                      <a href={p.link} target="_blank" rel="noreferrer">
-                        View on GitHub →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
+            <div className="col-lg-5 text-center">
+              <figure className="profile-frame">
+                <img
+                  src="/Pictures/profilepic.jpg"
+                  alt="Portrait of Pavan Kumar N"
+                  className="profile-image img-fluid"
+                />
+                <figcaption>Full Stack Developer · Bengaluru</figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
+      {/* TECH MARQUEE */}
+      <Marquee images={techImages} />
 
-      {/* FOOTER WITH CONTACT FORM */}
-      <footer className="slytherin-footer">
+      {/* ABOUT */}
+      <section className="section" id="about">
         <div className="container">
-          <div className="row g-5 align-items-start">
-
-            {/* LEFT — SOCIAL ICONS + QR */}
-            <div className="col-md-6 text-center text-md-start">
-              <h4 className="footer-title mb-3">Connect With Me</h4>
-
-              {/* Social / Email Logos */}
-              <div className="footer-socials mb-4">
-                <a
-                  href="mailto:pavankumarpk8002@gmail.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Email"
-                >
-                  <i className="fas fa-envelope"></i>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/pavan-kumar-n-086677235?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <i className="fab fa-linkedin"></i>
-                </a>
-
-                <a
-                  href="https://github.com/Pavankumar8002"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <i className="fab fa-github"></i>
-                </a>
-
-                <a
-                  href="https://www.instagram.com/pavan._.nagaraj_22?igsh=MXQwd3RobnRxN21pMg%3D%3D&utm_source=qr"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                >
-                  <i className="fab fa-instagram"></i>
-                </a>
-
-                <a
-                  href="tel:+919739565251"
-                  aria-label="Call"
-                >
-                  <i className="fas fa-phone"></i>
-                </a>
+          <SectionHeading eyebrow="Profile" title="About Me" />
+          <div className="row justify-content-center">
+            <div className="col-lg-9">
+              <div className="glass-card about-card">
+                <p>
+                  I am a Full Stack Developer with experience building production
+                  web applications using React.js, .NET Core, C#, JavaScript and
+                  PostgreSQL. My recent work focused on smart-metering and
+                  hardware-integrated systems — microservices-based architectures,
+                  Kafka event streaming, and DLMS meter communication for a
+                  government Advanced Metering Infrastructure programme.
+                </p>
+                <p className="mb-0">
+                  I care about clean architecture, reliable APIs and interfaces
+                  that stay simple under real operational load. I am based in
+                  Bengaluru and hold a B.E. in Computer Science and Engineering
+                  from RNS Institute of Technology.
+                </p>
               </div>
-
-              {/* QR Code */}
-              {/* <div className="qr-box">
-                <img src="/Pictures/Pavan_Kumar_Resume_QR.png" alt="QR Code" />
-              </div> */}
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* RIGHT — CONTACT FORM */}
+      {/* SKILLS */}
+      <section className="section" id="skills">
+        <div className="container">
+          <SectionHeading eyebrow="Expertise" title="Skills &amp; Tools" />
+          <div className="row g-4">
+            {skillGroups.map((group) => (
+              <div className="col-md-6 col-lg-3" key={group.title}>
+                <div className="glass-card skill-group h-100">
+                  <h3>{group.title}</h3>
+                  <ul className="skill-list">
+                    {group.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section className="section" id="experience">
+        <div className="container">
+          <SectionHeading eyebrow="Career" title="Experience" />
+          <div className="row justify-content-center">
+            <div className="col-lg-9">
+              <ol className="timeline">
+                {experience.map((exp) => (
+                  <li className="timeline-item" key={`${exp.title}-${exp.duration}`}>
+                    <div className="glass-card timeline-card">
+                      <div className="timeline-head">
+                        <div>
+                          <h3>{exp.title}</h3>
+                          <p className="timeline-company">{exp.company}</p>
+                        </div>
+                        <span className="timeline-duration">{exp.duration}</span>
+                      </div>
+                      <ul className="timeline-points">
+                        {exp.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="section" id="projects">
+        <div className="container">
+          <SectionHeading eyebrow="Selected Work" title="Projects" />
+          <div className="row g-4">
+            {projects.map((project) => (
+              <div className="col-md-6 col-lg-4" key={project.title}>
+                <article className="glass-card project-card h-100">
+                  <h3>{project.title}</h3>
+                  <ul className="tag-list" aria-label={`Technologies used in ${project.title}`}>
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <p>{project.desc}</p>
+                  {project.link ? (
+                    <a
+                      className="project-link"
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                    >
+                      View on GitHub <span aria-hidden="true">→</span>
+                    </a>
+                  ) : (
+                    <span className="project-note">Production system · CESCOM</span>
+                  )}
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT / FOOTER */}
+      <footer className="site-footer" id="contact">
+        <div className="container">
+          <SectionHeading eyebrow="Get in Touch" title="Contact" />
+          <div className="row g-5 align-items-start">
             <div className="col-md-6">
-        <form
-          onSubmit={handleSubmit}
-          className={`card p-4 shadow contact ${
-            isSubmitting ? "summoning" : ""
-          }`}
-        >
-          <h5 className="mb-4 text-center section-title">
-            Send a Message
-          </h5>
-
-          <input
-            type="text"
-            className="form-control mb-3"
-            placeholder="Your Name"
-            value={name}
-            disabled={isSubmitting}
-            onChange={(e) =>
-              setName(e.target.value.replace(/[^A-Za-z\s]/g, ""))
-            }
-          />
-
-          <input
-            type="email"
-            className="form-control mb-3"
-            placeholder="Your Email"
-            value={email}
-            disabled={isSubmitting}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-
-          <textarea
-            className="form-control mb-3"
-            rows="4"
-            placeholder="Your Message"
-            value={message}
-            disabled={isSubmitting}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-
-      <button
-        type="submit"
-        className="btn btn-slytherin w-100 summon-btn"
-        disabled={isSubmitting}
-      >
-        <span
-          style={{
-            color: isSubmitting ? "#0c1a14" : "#e6fff3",
-            fontFamily: "'Ayuthaya', serif", 
-            textShadow: isSubmitting
-              ? "none"
-              : "0 0 6px rgba(120,207,160,0.6)"
-          }}
-        >
-          {isSubmitting ? "🐍 Summoning..." : "Send Message"}
-        </span>
-      </button>
-    </form>
-</div>
-    </div>
-    {/* Footer Bottom */}
-    <div className="text-center mt-5 pt-4 border-top border-secondary">
-      <small>© {new Date().getFullYear()} Pavan Kumar</small>
-    </div>
-  </div>
-</footer>
-
-    </>
+              <h3 className="footer-title">Let&apos;s build something reliable.</h3>
+              <p className="footer-text">
+                I am open to full stack developer roles in Bengaluru and
+                remote-India. The fastest way to reach me is email or LinkedIn.
+              </p>
+              <p className="footer-email">
+                <a href="mailto:pavankumarpk8002@gmail.com">
+                  pavankumarpk8002@gmail.com
+                </a>
+              </p>
+              <div className="footer-socials">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noreferrer" : undefined}
+                    aria-label={social.label}
+                  >
+                    <i className={social.icon} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="col-md-6">
+              <form
+                onSubmit={handleSubmit}
+                className="glass-card contact-form"
+                aria-label="Send a message to Pavan Kumar N"
+              >
+                <h3 className="form-title">Send a Message</h3>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="contact-name">
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    className="form-control"
+                    placeholder="Your Name"
+                    autoComplete="name"
+                    value={name}
+                    disabled={isSubmitting}
+                    onChange={(e) =>
+                      setName(e.target.value.replace(/[^A-Za-z\s]/g, ""))
+                    }
+                    required
+                  />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="contact-email">
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    className="form-control"
+                    placeholder="Your Email"
+                    autoComplete="email"
+                    value={email}
+                    disabled={isSubmitting}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                  />
+                </div>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="contact-message">
+                    Your Message
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    className="form-control"
+                    rows="4"
+                    placeholder="Your Message"
+                    value={message}
+                    disabled={isSubmitting}
+                    onChange={(e) => setMessage(e.target.value)}
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn btn-primary-gradient w-100"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending…" : "Send Message"}
+                </button>
+              </form>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <small>
+              © {new Date().getFullYear()} Pavan Kumar N · Full Stack Developer ·
+              Bengaluru, India
+            </small>
+          </div>
+        </div>
+      </footer>
+    </main>
   );
 }
 
